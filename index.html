@@ -30,7 +30,13 @@
         <!-- Правый блок шапки: Вход и Корзина -->
         <div class="header-right">
             <a href="#login" class="login-btn">Вход / Регистрация</a>
-            <div class="cart-btn">🛒 Корзина (0)</div>
+                <div class="cart-btn dropdown-toggle">
+            🛒 Корзина (0)
+            <div class="dropdown-menu">
+                <p>Ваша корзина пуста</p>
+                <a href="shop.html">Перейти в магазин</a>
+            </div>
+        </div>
         </div>
     </header>
 
@@ -82,6 +88,18 @@
             </div>
         </section>
 
+                <!-- ПР5: Адаптивная галерея -->
+        <section id="gallery">
+            <h2>Галерея проектов</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="images/banner.jpg" alt="Проект 1"></div>
+                <div class="gallery-item"><img src="images/banner.jpg" alt="Проект 2"></div>
+                <div class="gallery-item"><img src="images/banner.jpg" alt="Проект 3"></div>
+                <div class="gallery-item"><img src="images/banner.jpg" alt="Проект 4"></div>
+                <div class="gallery-item"><img src="images/banner.jpg" alt="Проект 5"></div>
+                <div class="gallery-item"><img src="images/banner.jpg" alt="Проект 6"></div>
+            </div>
+        </section>
         <!-- Блок Трейлера (перенесен после новостей) -->
         <section id="trailer">
             <h2>Наш последний трейлер</h2>
