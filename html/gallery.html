@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title.gallery">Галерея — Escapade Games</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/minecraft-ten" rel="stylesheet">
+    <link rel="icon" type="image/jpeg" href="../images/icon.jpg">
+    <link rel="stylesheet" href="../styles/style.css">
+
+    <script src="../js/forms.js" defer></script>
+    <script src="../js/components.js" defer></script>
+    <script src="../js/i18n.js" defer></script>
+    <script src="../js/data-loader.js" defer></script>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<main>
+    <h1 style="text-align: center; margin-bottom: 40px;" data-i18n="gallery.title">Галерея проектов</h1>
+
+    <!-- Сюда скрипт будет собирать все картинки из JSON -->
+    <div class="gallery-page-grid" id="dynamic-gallery">
+        <p style="text-align: center; width: 100%; color: gray;">Загрузка галереи...</p>
+    </div>
+</main>
+
+<div id="footer-placeholder"></div>
+
+<!-- Всплывающее окно (Лайтбокс) -->
+<div id="lightbox" class="lightbox">
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-info">
+        <div class="lightbox-desc" id="lightbox-desc"></div>
+        <div class="lightbox-date" id="lightbox-date"></div>
+    </div>
+</div>
+
+<script>
+    // Логика работы Лайтбокса
+    document.addEventListener('DOMContentLoaded', () => {
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+        const lightboxDate = document.getElementById('lightbox-date');
+
+        // Открытие
+        document.body.addEventListener('click', (e) => {
+            const galleryItem = e.target.closest('.gallery-page-item');
+            if (galleryItem) {
+                lightboxImg.src = galleryItem.querySelector('img').src;
+                lightboxDesc.textContent = galleryItem.getAttribute('data-desc');
+                lightboxDate.textContent = galleryItem.getAttribute('data-date');
+                lightbox.classList.add('active');
+            }
+        });
+
+        // Закрытие по клику в любом месте лайтбокса
+        lightbox.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+    });
+</script>
+</body>
+</html>

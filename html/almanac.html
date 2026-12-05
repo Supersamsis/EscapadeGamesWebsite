@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title.almanac">Альманах — Escapade Games</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/minecraft-ten" rel="stylesheet">
+    <link rel="icon" type="image/jpeg" href="../images/icon.jpg">
+    <link rel="stylesheet" href="../styles/style.css">
+
+    <script src="../js/components.js" defer></script>
+    <script src="../js/i18n.js" defer></script>
+    <script src="../js/data-loader.js" defer></script>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<div class="project-layout">
+    <aside class="almanac-sidebar">
+        <h3 data-i18n="almanac.sidebar.title">Альманах</h3>
+        <div class="search-box">
+            <input type="search" placeholder="Поиск по статьям..." data-i18n-placeholder="almanac.search.placeholder">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+        <ul class="almanac-menu" id="almanac-menu"></ul>
+    </aside>
+
+    <main class="project-content" data-project="kr2">
+        <h1 data-i18n="almanac.main.title">Альманах проекта</h1>
+
+        <div id="almanac-content">
+            <p style="text-align: center; color: gray;">Загрузка статей...</p>
+        </div>
+    </main>
+</div>
+
+<div id="footer-placeholder"></div>
+</body>
+</html>

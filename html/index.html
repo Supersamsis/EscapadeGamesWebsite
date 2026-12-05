@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title.index">Escapade Games — Главная</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;700&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/minecraft-ten" rel="stylesheet">
+    <link rel="icon" type="image/jpeg" href="../images/icon.jpg">
+    <link rel="stylesheet" href="../styles/style.css">
+
+    <script src="../js/forms.js" defer></script>
+    <script src="../js/components.js" defer></script>
+    <script src="../js/i18n.js" defer></script>
+    <script src="../js/data-loader.js" defer></script>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+<main>
+    <section id="top" class="hero-section">
+        <video autoplay muted loop playsinline class="bg-video">
+            <source src="../video/bg.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <h2 data-i18n="index.hero.title">Приветствуем в мирах Escapade Games!</h2>
+            <p data-i18n="index.hero.description">Мы — инди-студия разработчиков, создающая уникальные миры: RPG вселенная КР2 в Minecraft, игру Dolphin Memory, настольную игру по вселенной Зазеркалья и другие!</p>
+            <a href="about.html" class="hero-btn">
+                <span data-i18n="index.hero.aboutButton">Узнать о студии больше</span>
+                <div class="splash-text">Здесь был Смеловский...</div>
+            </a>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 data-i18n="index.projects.title">Наши проекты</h2>
+        <article class="project-card">
+            <div class="badge" data-i18n="common.inDevelopment">В разработке</div>
+            <h3 data-i18n="project.kr2.title">КР2: Легенда о пяти королевствах</h3>
+            <p data-i18n-html="project.kr2.description">RPG Minecraft сервер, вдохновлённый серией игр <strong>Fable</strong>. Это не просто сервер, это <em>полноценная игра</em> с глубоким лором, уникальными механиками и живым миром.</p>
+            <div class="project-actions">
+                <a href="almanac.html?project=kr2" class="hero-btn" style="font-size: 14px; padding: 8px 15px;" data-i18n="common.openAlmanac">Открыть Альманах</a>
+                <a href="#" class="btn-buy" style="font-size: 14px; padding: 8px 15px;" data-i18n="common.joinServer">Попасть на сервер</a>
+            </div>
+        </article>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="projects.html" class="hero-btn" data-i18n="common.viewAllProjects">Смотреть все проекты</a>
+        </div>
+    </section>
+
+    <section id="features">
+        <h2 data-i18n="index.advantages.title">Наши преимущества</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-gamepad"></i>
+                <h3 data-i18n="advantage.gameplay.title">Уникальный геймплей</h3>
+                <p data-i18n="advantage.gameplay.description">Собственные механики, которых нет в других играх.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-users"></i>
+                <h3 data-i18n="advantage.team.title">Команда</h3>
+                <p data-i18n="advantage.team.description">Опытные разработчики и энтузиасты.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-palette"></i>
+                <h3 data-i18n="advantage.style.title">Стиль</h3>
+                <p data-i18n="advantage.style.description">Уникальный визуальный стиль Low Poly.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-music"></i>
+                <h3 data-i18n="advantage.music.title">Музыка</h3>
+                <p data-i18n="advantage.music.description">Саундтреки от реальных музыкантов.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-crown"></i>
+                <h3 data-i18n="advantage.lore.title">Лор</h3>
+                <p data-i18n="advantage.lore.description">Глубокий мир с историей.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-rocket"></i>
+                <h3 data-i18n="advantage.development.title">Развитие</h3>
+                <p data-i18n="advantage.development.description">Постоянные обновления и новый контент.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-heart"></i>
+                <h3 data-i18n="advantage.community.title">Сообщество</h3>
+                <p data-i18n="advantage.community.description">Мы всегда слушаем наших игроков.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="news">
+        <h2 data-i18n="index.news.title">Последние новости</h2>
+        <!-- Сюда скрипт автоматически вставит 2 самые свежие новости -->
+        <div class="news-feed" id="news-container">
+            <p style="text-align: center; color: gray;">Загрузка новостей...</p>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="news.html" class="hero-btn" data-i18n="common.viewAllNews">Все новости</a>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 data-i18n="index.gallery.title">Галерея проектов</h2>
+        <div class="gallery-grid" id="home-gallery-grid">
+            <p style="text-align: center; width: 100%; color: gray;">Загрузка галереи...</p>
+        </div>
+
+        <a href="gallery.html" class="btn-view-all" data-i18n="gallery.viewAll">Прочие фото</a>
+    </section>
+
+    <section id="trailer">
+        <h2 data-i18n="index.trailer.title">Наш последний трейлер</h2>
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<a href="#" class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">↑</a>
+
+<script>
+    document.addEventListener('i18n:ready', function (e) {
+        const t = e.detail;
+        const splashPhrases = [];
+        for (let i = 0; i < 50; i++) {
+            if (t['splash.' + i] !== undefined) splashPhrases.push(t['splash.' + i]);
+            else break;
+        }
+        if (!splashPhrases.length) return;
+        const randomIndex = Math.floor(Math.random() * splashPhrases.length);
+        const el = document.querySelector('.splash-text');
+        if (el) el.textContent = splashPhrases[randomIndex];
+    });
+</script>
+</body>
+</html>
