@@ -1,2 +1,3 @@
 # EscapadeGamesWebsite
-Website for the gaming studio Escapade Games
+
+Клиентская часть сайта игровой студии Escapade Games. Реализация серверной части отсутствует вследствие отсутствия необходимости.

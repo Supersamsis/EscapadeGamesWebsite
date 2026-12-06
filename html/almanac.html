@@ -10,24 +10,37 @@
     <link rel="icon" type="image/jpeg" href="../images/icon.jpg">
     <link rel="stylesheet" href="../styles/style.css">
 
+    <script src="../js/forms.js" defer></script>
     <script src="../js/components.js" defer></script>
     <script src="../js/i18n.js" defer></script>
     <script src="../js/data-loader.js" defer></script>
+    <script type="module" src="../js/almanac-page.js"></script>
 </head>
 <body>
 <div id="header-placeholder"></div>
 
-<div class="project-layout">
-    <aside class="almanac-sidebar">
+<div class="almanac-layout">
+    <aside class="almanac-layout__sidebar">
         <h3 data-i18n="almanac.sidebar.title">Альманах</h3>
-        <div class="search-box">
-            <input type="search" placeholder="Поиск по статьям..." data-i18n-placeholder="almanac.search.placeholder">
-            <button><i class="fas fa-search"></i></button>
-        </div>
-        <ul class="almanac-menu" id="almanac-menu"></ul>
+        <form class="almanac-layout__search" id="almanac-search" role="search">
+            <label class="visually-hidden" for="almanac-search-input">Поиск по тексту альманаха</label>
+            <input
+                class="almanac-layout__search-input"
+                id="almanac-search-input"
+                type="search"
+                placeholder="Поиск по тексту статей..."
+                data-i18n-placeholder="almanac.search.placeholder"
+                autocomplete="off"
+            >
+            <button class="almanac-layout__search-button" type="submit" aria-label="Найти в альманахе">
+                <i class="fas fa-search" aria-hidden="true"></i>
+            </button>
+        </form>
+        <p class="almanac-layout__search-status" id="almanac-search-status" role="status" aria-live="polite"></p>
+        <ul class="almanac-layout__menu" id="almanac-menu"></ul>
     </aside>
 
-    <main class="project-content" data-project="kr2">
+    <main class="almanac-layout__content" data-project="kr2">
         <h1 data-i18n="almanac.main.title">Альманах проекта</h1>
 
         <div id="almanac-content">

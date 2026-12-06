@@ -19,16 +19,16 @@
 <div id="header-placeholder"></div>
 
 <main>
-    <section id="top" class="hero-section">
-        <video autoplay muted loop playsinline class="bg-video">
+    <section id="top" class="hero">
+        <video autoplay muted loop playsinline class="hero__video">
             <source src="../video/bg.mp4" type="video/mp4">
         </video>
-        <div class="hero-content">
+        <div class="hero__content">
             <h2 data-i18n="index.hero.title">Приветствуем в мирах Escapade Games!</h2>
             <p data-i18n="index.hero.description">Мы — инди-студия разработчиков, создающая уникальные миры: RPG вселенная КР2 в Minecraft, игру Dolphin Memory, настольную игру по вселенной Зазеркалья и другие!</p>
             <a href="about.html" class="hero-btn">
                 <span data-i18n="index.hero.aboutButton">Узнать о студии больше</span>
-                <div class="splash-text">Здесь был Смеловский...</div>
+                <div class="hero__splash">Здесь был Смеловский...</div>
             </a>
         </div>
     </section>
@@ -39,7 +39,7 @@
             <div class="badge" data-i18n="common.inDevelopment">В разработке</div>
             <h3 data-i18n="project.kr2.title">КР2: Легенда о пяти королевствах</h3>
             <p data-i18n-html="project.kr2.description">RPG Minecraft сервер, вдохновлённый серией игр <strong>Fable</strong>. Это не просто сервер, это <em>полноценная игра</em> с глубоким лором, уникальными механиками и живым миром.</p>
-            <div class="project-actions">
+            <div class="project-card__actions">
                 <a href="almanac.html?project=kr2" class="hero-btn" style="font-size: 14px; padding: 8px 15px;" data-i18n="common.openAlmanac">Открыть Альманах</a>
                 <a href="#" class="btn-buy" style="font-size: 14px; padding: 8px 15px;" data-i18n="common.joinServer">Попасть на сервер</a>
             </div>
@@ -112,7 +112,7 @@
 
     <section id="trailer">
         <h2 data-i18n="index.trailer.title">Наш последний трейлер</h2>
-        <div class="video-container">
+        <div class="video-frame">
             <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
     </section>
@@ -131,7 +131,7 @@
         }
         if (!splashPhrases.length) return;
         const randomIndex = Math.floor(Math.random() * splashPhrases.length);
-        const el = document.querySelector('.splash-text');
+        const el = document.querySelector('.hero__splash');
         if (el) el.textContent = splashPhrases[randomIndex];
     });
 </script>

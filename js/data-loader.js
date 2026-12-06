@@ -4,11 +4,10 @@
     function parseDate(dateStr) {
         if (!dateStr) return 0;
         const parts = dateStr.split('.');
-        if (parts.length === 3) return new Date(parts[2], parts[1]-1, parts[0]).getTime();
+        if (parts.length === 3) return new Date(parts[2], parts[1] - 1, parts[0]).getTime();
         return 0;
     }
 
-    // 1. Рендер новостей
     function renderNews() {
         const newsContainer = document.getElementById('news-container');
         if (!newsContainer) return;
@@ -26,12 +25,12 @@
                 displayData.forEach(news => {
                     const title = news.title?.[lang] || news.title?.['ru'] || 'Без названия';
                     const content = news.content?.[lang] || news.content?.['ru'] || '';
-                    const imageHtml = news.image ? `<img src="${news.image}" alt="${title}" class="news-img">` : '';
+                    const imageHtml = news.image ? `<img src="${news.image}" alt="${title}" class="news-card__image">` : '';
 
                     html += `
-                        <article class="news-item">
+                        <article class="news-card">
                             ${imageHtml}
-                            <div class="news-text-content">
+                            <div class="news-card__content">
                                 <h3>${title}</h3>
                                 <p>${content}</p>
                                 <small style="color: var(--color-gray); font-weight: bold;">${news.date}</small>
@@ -44,17 +43,14 @@
             .catch(err => console.error('Ошибка загрузки новостей:', err));
     }
 
-    // 2. Универсальный рендер Альманаха
     function renderAlmanac() {
         const almanacContent = document.getElementById('almanac-content');
         const almanacMenu = document.getElementById('almanac-menu');
         if (!almanacContent || !almanacMenu) return;
 
-        // Читаем ID проекта из URL (например, ?project=dolphin)
         const urlParams = new URLSearchParams(window.location.search);
         const urlProject = urlParams.get('project');
 
-        // Если в URL нет, берем из HTML (data-project), если и там нет — 'kr2'
         const projectMain = document.querySelector('main[data-project]');
         const projectId = urlProject || (projectMain ? projectMain.dataset.project : 'kr2');
 
@@ -79,23 +75,26 @@
                     if (!titleText && !contentText) return;
 
                     if (titleText) {
-                        menuHtml += `<li><a href="#${sectionId}">${titleText}</a></li>`;
+                        menuHtml += `<li class="almanac-layout__menu-item" data-section-id="${sectionId}"><a href="#${sectionId}">${titleText}</a></li>`;
                     }
 
-                    let sectionHtml = `<section id="${sectionId}">`;
+                    let sectionHtml = `<section class="almanac-content__section" id="${sectionId}">`;
                     if (titleText) sectionHtml += `<h2>${titleText}</h2>`;
                     if (section.image) {
                         const imgAlt = section.imageDesc?.[lang] || section.imageDesc?.['ru'] || titleText || "Изображение";
-                        sectionHtml += `<img src="${section.image}" alt="${imgAlt}" class="article-img-left">`;
+                        sectionHtml += `<img src="${section.image}" alt="${imgAlt}" class="almanac-content__image">`;
                     }
                     if (contentText) sectionHtml += contentText;
-                    sectionHtml += `<div class="clearfix"></div></section>`;
+                    sectionHtml += `<div class="u-clearfix"></div></section>`;
 
                     contentHtml += sectionHtml;
                 });
 
                 almanacMenu.innerHTML = menuHtml;
                 almanacContent.innerHTML = contentHtml;
+                document.dispatchEvent(new CustomEvent('almanac:rendered', {
+                    detail: {content: almanacContent, menu: almanacMenu}
+                }));
             })
             .catch(err => {
                 console.error('Ошибка загрузки Альманаха:', err);
@@ -115,7 +114,7 @@
 
             newsData.forEach(news => {
                 if (news.image) {
-                    allImages.push({ src: news.image, desc: news.title?.[getLang()] || news.title?.['ru'] || 'Новость' });
+                    allImages.push({src: news.image, desc: news.title?.[getLang()] || news.title?.['ru'] || 'Новость'});
                 }
             });
 
@@ -124,7 +123,10 @@
                     if (Array.isArray(projectSections)) {
                         projectSections.forEach(sec => {
                             if (sec.image) {
-                                allImages.push({ src: sec.image, desc: sec.title?.[getLang()] || sec.title?.['ru'] || 'Альманах' });
+                                allImages.push({
+                                    src: sec.image,
+                                    desc: sec.title?.[getLang()] || sec.title?.['ru'] || 'Альманах'
+                                });
                             }
                         });
                     }
@@ -132,7 +134,7 @@
             }
 
             allImages = allImages.slice(0, 6);
-            const masonryClasses = ['item-large', '', 'item-tall', '', 'item-wide', ''];
+            const masonryClasses = ['gallery-grid__item--large', '', 'gallery-grid__item--tall', '', 'gallery-grid__item--wide', ''];
             let html = '';
 
             if (allImages.length === 0) {
@@ -141,7 +143,7 @@
                 allImages.forEach((img, index) => {
                     const cssClass = masonryClasses[index % masonryClasses.length];
                     html += `
-                        <div class="gallery-item ${cssClass}">
+                        <div class="gallery-grid__item ${cssClass}">
                             <img src="${img.src}" alt="${img.desc}">
                         </div>
                     `;
@@ -164,14 +166,22 @@
             let allImages = [];
 
             newsData.forEach(news => {
-                if (news.image) allImages.push({ src: news.image, desc: news.title?.[lang] || news.title?.['ru'] || 'Новость', date: news.date || "2026" });
+                if (news.image) allImages.push({
+                    src: news.image,
+                    desc: news.title?.[lang] || news.title?.['ru'] || 'Новость',
+                    date: news.date || "2026"
+                });
             });
 
             if (almanacData && typeof almanacData === 'object') {
                 Object.values(almanacData).forEach(projectSections => {
                     if (Array.isArray(projectSections)) {
                         projectSections.forEach(sec => {
-                            if (sec.image) allImages.push({ src: sec.image, desc: sec.title?.[lang] || sec.title?.['ru'] || 'Альманах', date: sec.date || "2026" });
+                            if (sec.image) allImages.push({
+                                src: sec.image,
+                                desc: sec.title?.[lang] || sec.title?.['ru'] || 'Альманах',
+                                date: sec.date || "2026"
+                            });
                         });
                     }
                 });
@@ -180,7 +190,7 @@
             let html = '';
             allImages.forEach(img => {
                 html += `
-                    <div class="gallery-page-item" data-desc="${img.desc}" data-date="${img.date}">
+                    <div class="gallery-page__item" data-desc="${img.desc}" data-date="${img.date}">
                         <img src="${img.src}" alt="${img.desc}">
                     </div>
                 `;

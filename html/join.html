@@ -22,37 +22,37 @@
         <h2 data-i18n="join.title">Попасть в Студию</h2>
         <p data-i18n="join.description">Мы всегда ищем талантливых разработчиков, художников и сценаристов. Заполни форму, и мы свяжемся с тобой!</p>
 
-        <form action="#" method="post" class="site-form validate-form">
+        <form action="#" method="post" class="form form--validate">
             <fieldset>
                 <legend data-i18n="join.form.title">Заявка на вступление</legend>
 
-                <div class="form-group">
-                    <label for="realname"><span data-i18n="join.form.name">Как к вам можно обращаться?</span> <span class="req">*</span></label>
+                <div class="form__group">
+                    <label for="realname"><span data-i18n="join.form.name">Как к вам можно обращаться?</span> <span class="form__required">*</span></label>
                     <input type="text" id="realname" name="realname" placeholder="Иван Иванов" required minlength="3" maxlength="50">
                 </div>
 
-                <div class="form-group">
-                    <label for="email"><span data-i18n="join.form.email">Email</span> <span class="req">*</span></label>
+                <div class="form__group">
+                    <label for="email"><span data-i18n="join.form.email">Email</span> <span class="form__required">*</span></label>
                     <input type="email" id="email" name="email" placeholder="example@mail.com" required>
                 </div>
 
-                <div class="form-group">
-                    <label for="phone"><span data-i18n="join.form.phone">Телефон</span> <span class="req">*</span></label>
+                <div class="form__group">
+                    <label for="phone"><span data-i18n="join.form.phone">Телефон</span> <span class="form__required">*</span></label>
                     <input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67" pattern="\+7\s?[\(]{0,1}9[0-9]{2}[\)]{0,1}\s?\d{3}[-]{0,1}\d{2}[-]{0,1}\d{2}" required>
                 </div>
 
-                <div class="form-group">
-                    <label for="birthdate"><span data-i18n="join.form.birthdate">Дата рождения</span> <span class="req">*</span></label>
+                <div class="form__group">
+                    <label for="birthdate"><span data-i18n="join.form.birthdate">Дата рождения</span> <span class="form__required">*</span></label>
                     <input type="date" id="birthdate" name="birthdate" required>
                 </div>
 
-                <div class="form-group">
+                <div class="form__group">
                     <label for="portfolio" data-i18n="join.form.portfolio">Прикрепить портфолио (картинку)</label>
                     <input type="file" id="portfolio" name="portfolio" accept="image/*">
                 </div>
 
-                <div class="form-group">
-                    <label for="role"><span data-i18n="join.form.role">Желаемая роль</span> <span class="req">*</span></label>
+                <div class="form__group">
+                    <label for="role"><span data-i18n="join.form.role">Желаемая роль</span> <span class="form__required">*</span></label>
                     <select id="role" name="role" required>
                         <option value="" data-i18n="join.form.role.placeholder">-- Выберите роль --</option>
                         <option value="developer" data-i18n="join.form.role.developer">Разработчик</option>
@@ -67,30 +67,30 @@
                     </select>
                 </div>
 
-                <div class="form-group">
+                <div class="form__group">
                     <label data-i18n="join.form.skills">Ваши навыки (выберите несколько)</label>
-                    <div class="skills-checkbox-grid">
-                        <label class="checkbox-group"><input type="checkbox" name="skills" value="html"> <span data-i18n="join.form.skills.htmlCss">HTML/CSS</span></label>
-                        <label class="checkbox-group"><input type="checkbox" name="skills" value="js"> <span data-i18n="join.form.skills.js">JavaScript</span></label>
-                        <label class="checkbox-group"><input type="checkbox" name="skills" value="java"> <span data-i18n="join.form.skills.java">Java</span></label>
-                        <label class="checkbox-group"><input type="checkbox" name="skills" value="design"> <span data-i18n="join.form.skills.design">Дизайн</span></label>
-                        <label class="checkbox-group"><input type="checkbox" name="skills" value="sound"> <span data-i18n="join.form.skills.sound">Работа со звуком</span></label>
+                    <div class="form__skills-grid">
+                        <label class="form__checkbox-group"><input type="checkbox" name="skills" value="html"> <span data-i18n="join.form.skills.htmlCss">HTML/CSS</span></label>
+                        <label class="form__checkbox-group"><input type="checkbox" name="skills" value="js"> <span data-i18n="join.form.skills.js">JavaScript</span></label>
+                        <label class="form__checkbox-group"><input type="checkbox" name="skills" value="java"> <span data-i18n="join.form.skills.java">Java</span></label>
+                        <label class="form__checkbox-group"><input type="checkbox" name="skills" value="design"> <span data-i18n="join.form.skills.design">Дизайн</span></label>
+                        <label class="form__checkbox-group"><input type="checkbox" name="skills" value="sound"> <span data-i18n="join.form.skills.sound">Работа со звуком</span></label>
                     </div>
                 </div>
 
-                <div class="form-group radio-group">
-                    <p><span data-i18n="join.form.experience">Уровень опыта:</span> <span class="req">*</span></p>
-                    <label class="radio-label"><input type="radio" name="experience" value="junior" required checked> <span data-i18n="join.form.experience.junior">Junior</span></label>
-                    <label class="radio-label"><input type="radio" name="experience" value="middle"> <span data-i18n="join.form.experience.middle">Middle</span></label>
-                    <label class="radio-label"><input type="radio" name="experience" value="senior"> <span data-i18n="join.form.experience.senior">Senior</span></label>
+                <div class="form__group form__radio-group">
+                    <p><span data-i18n="join.form.experience">Уровень опыта:</span> <span class="form__required">*</span></p>
+                    <label class="form__radio-label"><input type="radio" name="experience" value="junior" required checked> <span data-i18n="join.form.experience.junior">Junior</span></label>
+                    <label class="form__radio-label"><input type="radio" name="experience" value="middle"> <span data-i18n="join.form.experience.middle">Middle</span></label>
+                    <label class="form__radio-label"><input type="radio" name="experience" value="senior"> <span data-i18n="join.form.experience.senior">Senior</span></label>
                 </div>
 
-                <div class="form-group checkbox-group">
+                <div class="form__group form__checkbox-group">
                     <input type="checkbox" id="agree" name="agree" required>
-                    <label for="agree"><span data-i18n="join.form.agree">Я согласен на обработку персональных данных</span> <span class="req">*</span></label>
+                    <label for="agree"><span data-i18n="join.form.agree">Я согласен на обработку персональных данных</span> <span class="form__required">*</span></label>
                 </div>
 
-                <div class="form-group">
+                <div class="form__group">
                     <label for="about" data-i18n="join.form.about">Расскажите о себе</label>
                     <textarea id="about" name="about" cols="30" rows="5" placeholder="Ваш опыт..."></textarea>
                 </div>
@@ -101,7 +101,7 @@
         </form>
 
         <h3 style="margin-top: 40px;" data-i18n="join.location">Мы находимся здесь (Москва):</h3>
-        <div class="map-container">
+        <div class="map">
             <iframe src="https://yandex.ru/map-widget/v1/?ll=37.617700%2C55.755800&z=10" width="100%" height="400" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
         </div>
     </section>

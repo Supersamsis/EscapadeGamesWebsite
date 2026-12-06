@@ -10,6 +10,7 @@
     <link rel="icon" type="image/jpeg" href="../images/icon.jpg">
     <link rel="stylesheet" href="../styles/style.css">
 
+    <script src="../js/forms.js" defer></script>
     <script src="../js/components.js" defer></script>
     <script src="../js/i18n.js" defer></script>
 </head>
@@ -23,10 +24,10 @@
         <div class="faq-list">
             <!-- Вопрос 1 -->
             <div class="faq-item">
-                <div class="faq-question" data-i18n="faq.q1">Как попасть на сервер КР2?</div>
-                <div class="faq-answer-wrapper">
-                    <div class="faq-answer">
-                        <div class="faq-answer-content" data-i18n="faq.a1">
+                <div class="faq-item__question" data-i18n="faq.q1">Как попасть на сервер КР2?</div>
+                <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                        <div class="faq-item__answer-content" data-i18n="faq.a1">
                             Для игры на сервере вам потребуется лицензионная копия Minecraft (версия 1.20+), а также заполненная заявка в разделе "Попасть в Студию". После одобрения вы получите IP-адрес и пароль.
                         </div>
                     </div>
@@ -35,10 +36,10 @@
 
             <!-- Вопрос 2 -->
             <div class="faq-item">
-                <div class="faq-question" data-i18n="faq.q2">Как купить мерч?</div>
-                <div class="faq-answer-wrapper">
-                    <div class="faq-answer">
-                        <div class="faq-answer-content" data-i18n="faq.a2">
+                <div class="faq-item__question" data-i18n="faq.q2">Как купить мерч?</div>
+                <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                        <div class="faq-item__answer-content" data-i18n="faq.a2">
                             Перейдите в раздел "Мерч и Поддержка", выберите понравившийся товар, добавьте его в корзину и оформите заказ. Мы свяжемся с вами для уточнения деталей доставки.
                         </div>
                     </div>
@@ -47,10 +48,10 @@
 
             <!-- Вопрос 3 -->
             <div class="faq-item">
-                <div class="faq-question" data-i18n="faq.q3">Будет ли Dolphin Memory на русском языке?</div>
-                <div class="faq-answer-wrapper">
-                    <div class="faq-answer">
-                        <div class="faq-answer-content" data-i18n="faq.a3">
+                <div class="faq-item__question" data-i18n="faq.q3">Будет ли Dolphin Memory на русском языке?</div>
+                <div class="faq-item__answer-wrapper">
+                    <div class="faq-item__answer">
+                        <div class="faq-item__answer-content" data-i18n="faq.a3">
                             Да, игра разрабатывается с поддержкой нескольких языков, включая русский и английский. Весь текст будет переведен профессиональными переводчиками.
                         </div>
                     </div>
@@ -64,17 +65,17 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        const faqQuestions = document.querySelectorAll('.faq-question');
+        const faqQuestions = document.querySelectorAll('.faq-item__question');
 
         faqQuestions.forEach(question => {
             question.addEventListener('click', () => {
                 const parentItem = question.parentElement;
 
                 document.querySelectorAll('.faq-item').forEach(item => {
-                    if (item !== parentItem) item.classList.remove('active');
+                    if (item !== parentItem) item.classList.remove('faq-item--active');
                 });
 
-                parentItem.classList.toggle('active');
+                parentItem.classList.toggle('faq-item--active');
             });
         });
     });
