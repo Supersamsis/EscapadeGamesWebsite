@@ -1,0 +1,41 @@
+[
+  {
+    "id": "news-1",
+    "date": "05.12.2026",
+    "image": "../images/banner.jpg",
+    "title": {
+      "ru": "Скоро открытие бета-теста нового сезона КР2!",
+      "en": "KR2 new season beta test coming soon!"
+    },
+    "content": {
+      "ru": "Мы завершаем работу над новыми механиками и готовимся к запуску закрытого теста. Следите за обновлениями!",
+      "en": "We are finishing work on new mechanics and preparing to launch a closed test. Stay tuned!"
+    }
+  },
+  {
+    "id": "news-2",
+    "date": "20.11.2026",
+    "image": "../images/icon.jpg",
+    "title": {
+      "ru": "Мы начали работу над саундтреком для Dolphin Memory",
+      "en": "We started working on the Dolphin Memory soundtrack"
+    },
+    "content": {
+      "ru": "Вместе с Дельфином мы приступили к записи треков для нашей новой игры. Это будет нечто потрясающее!",
+      "en": "Together with Dolphin, we started recording tracks for our new game. It will be amazing!"
+    }
+  },
+  {
+    "id": "news-3",
+    "date": "01.11.2026",
+    "image": "../images/banner.jpg",
+    "title": {
+      "ru": "Новый мерч уже в продаже",
+      "en": "New merch is already on sale"
+    },
+    "content": {
+      "ru": "Значки с логотипами наших проектов теперь доступны в разделе \"Мерч и Поддержка\". Поддержите студию!",
+      "en": "Pins with the logos of our projects are now available in the \"Merch & Support\" section. Support the studio!"
+    }
+  }
+]

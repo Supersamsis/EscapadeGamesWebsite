@@ -1,0 +1,46 @@
+{
+  "kr2": [
+    {
+      "id": "lore",
+      "title": { "ru": "Основной лор", "en": "Main Lore" },
+      "content": {
+        "ru": "<p>Давным-давно пять королевств жили в мире и согласии. Но древнее пророчество гласит, что настанет день, когда...</p><p>Текст лора. Очень длинный и интересный. Здесь описывается история мира, конфликты и предпосылки событий игры.</p>",
+        "en": "<p>Long ago, the five kingdoms lived in peace and harmony. But an ancient prophecy says that the day will come when...</p><p>Lore text. Very long and interesting. Here the history of the world, conflicts and background of the game events are described.</p>"
+      }
+    },
+    {
+      "id": "locations",
+      "title": { "ru": "Локации", "en": "Locations" },
+      "content": {
+        "ru": "<p>Мир КР2 огромен. Здесь вы найдете заснеженные пустоши, глубокие пещеры и парящие острова.</p>",
+        "en": "<p>The world of KR2 is huge. Here you will find snowy wastelands, deep caves and floating islands.</p>"
+      }
+    },
+    {
+      "id": "characters",
+      "title": { "ru": "Персонажи", "en": "Characters" },
+      "content": {
+        "ru": "<p>В мире КР2 обитает множество уникальных персонажей, каждый со своей историей и мотивацией.</p>",
+        "en": "<p>The world of KR2 is inhabited by many unique characters, each with their own story and motivation.</p>"
+      }
+    },
+    {
+      "id": "dev",
+      "title": { "ru": "История разработки", "en": "Development History" },
+      "content": {
+        "ru": "<p>Проект начинался как небольшой мод, но со временем перерос в полноценную RPG-вселенную.</p>",
+        "en": "<p>The project started as a small mod, but over time it grew into a full-fledged RPG universe.</p>"
+      }
+    }
+  ],
+  "dolphin": [
+    {
+      "id": "story",
+      "title": { "ru": "Сюжет", "en": "Story" },
+      "content": {
+        "ru": "<p>Политический триллер в жанре шутер-метроидвания.</p>",
+        "en": "<p>A political thriller in the shooter-metroidvania genre.</p>"
+      }
+    }
+  ]
+}
