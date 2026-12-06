@@ -22,7 +22,7 @@
     <h1 style="text-align: center; margin-bottom: 40px;" data-i18n="gallery.title">Галерея проектов</h1>
 
     <!-- Сюда скрипт будет собирать все картинки из JSON -->
-    <div class="gallery-page-grid" id="dynamic-gallery">
+    <div class="gallery-page" id="dynamic-gallery">
         <p style="text-align: center; width: 100%; color: gray;">Загрузка галереи...</p>
     </div>
 </main>
@@ -32,9 +32,9 @@
 <!-- Всплывающее окно (Лайтбокс) -->
 <div id="lightbox" class="lightbox">
     <img id="lightbox-img" src="" alt="">
-    <div class="lightbox-info">
-        <div class="lightbox-desc" id="lightbox-desc"></div>
-        <div class="lightbox-date" id="lightbox-date"></div>
+    <div class="lightbox__info">
+        <div class="lightbox__description" id="lightbox__description"></div>
+        <div class="lightbox__date" id="lightbox__date"></div>
     </div>
 </div>
 
@@ -43,23 +43,23 @@
     document.addEventListener('DOMContentLoaded', () => {
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
-        const lightboxDesc = document.getElementById('lightbox-desc');
-        const lightboxDate = document.getElementById('lightbox-date');
+        const lightboxDesc = document.getElementById('lightbox__description');
+        const lightboxDate = document.getElementById('lightbox__date');
 
         // Открытие
         document.body.addEventListener('click', (e) => {
-            const galleryItem = e.target.closest('.gallery-page-item');
+            const galleryItem = e.target.closest('.gallery-page__item');
             if (galleryItem) {
                 lightboxImg.src = galleryItem.querySelector('img').src;
                 lightboxDesc.textContent = galleryItem.getAttribute('data-desc');
                 lightboxDate.textContent = galleryItem.getAttribute('data-date');
-                lightbox.classList.add('active');
+                lightbox.classList.add('lightbox--active');
             }
         });
 
         // Закрытие по клику в любом месте лайтбокса
         lightbox.addEventListener('click', () => {
-            lightbox.classList.remove('active');
+            lightbox.classList.remove('lightbox--active');
         });
     });
 </script>

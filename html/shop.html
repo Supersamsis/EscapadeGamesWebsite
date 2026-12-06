@@ -10,6 +10,7 @@
     <link rel="icon" type="image/jpeg" href="../images/icon.jpg">
     <link rel="stylesheet" href="../styles/style.css">
 
+    <script src="../js/forms.js" defer></script>
     <script src="../js/components.js" defer></script>
     <script src="../js/i18n.js" defer></script>
 </head>
@@ -17,28 +18,28 @@
 <div id="header-placeholder"></div>
 
 <main>
-    <div class="shop-banner">
+    <div class="shop__banner">
         <h2 data-i18n="shop.thanks">Спасибо, что помогаете стать лучше!</h2>
     </div>
 
     <section id="shop-content">
         <h3 data-i18n="shop.merch.title">Мерч</h3>
-        <div class="shop-grid">
+        <div class="shop__grid">
             <div class="product-card">
-                <div class="product-image">📍</div>
+                <div class="product-card__image">📍</div>
                 <h3 data-i18n="shop.item.kr2">Значок "КР2"</h3>
-                <p class="price" data-i18n="shop.price">300 ₽</p>
-                <button class="add-to-cart-btn" data-i18n="cart.addToCart">В корзину</button>
+                <p class="product-card__price" data-i18n="shop.price">300 ₽</p>
+                <button class="product-card__add-button" data-i18n="cart.addToCart">В корзину</button>
             </div>
             <div class="product-card">
-                <div class="product-image">🐬</div>
+                <div class="product-card__image">🐬</div>
                 <h3 data-i18n="shop.item.dolphin">Значок "Dolphin Memory"</h3>
-                <p class="price" data-i18n="shop.price">300 ₽</p>
-                <button class="add-to-cart-btn" data-i18n="cart.addToCart">В корзину</button>
+                <p class="product-card__price" data-i18n="shop.price">300 ₽</p>
+                <button class="product-card__add-button" data-i18n="cart.addToCart">В корзину</button>
             </div>
         </div>
 
-        <div class="cart-section">
+        <div class="shop__cart">
             <h3 data-i18n="shop.cart.title">Ваша корзина</h3>
             <p data-i18n="cart.emptyInShop">Пока пусто. Добавьте товары из каталога!</p>
         </div>

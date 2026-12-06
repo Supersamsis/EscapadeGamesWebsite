@@ -213,7 +213,10 @@
   "splash.6": "Cat loves coffee",
   "splash.7": "Буги-вуги и прыг-скок!",
   "splash.8": "Память противостоит времени",
-  "splash.9": "ЧТО ЗДЕСЬ ЗАБЫЛ ГАЙДУЛЯН??!?!!"
+  "splash.9": "ЧТО ЗДЕСЬ ЗАБЫЛ ГАЙДУЛЯН??!?!!",
 
-
+  "title.almanac": "Альманах — Escapade Games",
+  "almanac.sidebar.title": "Альманах",
+  "almanac.main.title": "Альманах проекта",
+  "almanac.search.placeholder": "Поиск по тексту статей..."
 }

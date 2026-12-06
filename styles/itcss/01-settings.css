@@ -1,0 +1,17 @@
+/* ITCSS: Settings — цветовая палитра и дизайн-токены. */
+:root {
+    --color-primary: #1d334a;
+    --color-secondary: #2f506f;
+    --color-accent: #f67e3f;
+    --color-accent-hover: #db5230;
+    --color-bg: #f4f4f9;
+    --color-text: #333333;
+    --color-white: #ffffff;
+    --color-gray: #a9a9a9;
+    --heading-color: #1d334a;
+    --surface-color: #ffffff;
+    --surface-alt-color: #f4f6f9;
+    --border-color: #e2e7ed;
+    --input-bg-color: #ffffff;
+    --muted-text-color: #666666;
+}

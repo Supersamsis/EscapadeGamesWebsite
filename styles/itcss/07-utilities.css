@@ -1,0 +1,202 @@
+/* ITCSS: Utilities — состояния интерфейса, тема и вспомогательные классы. */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-primary: #091522;
+    --color-secondary: #263d55;
+    --color-accent: #ff985e;
+    --color-accent-hover: #ff7548;
+    --color-bg: #101a26;
+    --color-text: #e7edf4;
+    --color-gray: #aebdcd;
+    --heading-color: #f1f5f9;
+    --surface-color: #1a2939;
+    --surface-alt-color: #223449;
+    --border-color: #354b62;
+    --input-bg-color: #111e2c;
+    --muted-text-color: #b2bfcc;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+:root[data-theme="dark"] main > section,
+:root[data-theme="dark"] .project-card,
+:root[data-theme="dark"] .feature-card,
+:root[data-theme="dark"] .team-member,
+:root[data-theme="dark"] .almanac-layout__sidebar,
+:root[data-theme="dark"] .almanac-layout__content,
+:root[data-theme="dark"] .news-card,
+:root[data-theme="dark"] .faq-item,
+:root[data-theme="dark"] .form,
+:root[data-theme="dark"] .shop__cart,
+:root[data-theme="dark"] .product-card,
+:root[data-theme="dark"] .modal__content {
+    background-color: var(--surface-color);
+    color: var(--color-text);
+    border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .almanac-layout__menu a,
+:root[data-theme="dark"] .gallery-grid__item,
+:root[data-theme="dark"] .cart-btn__dropdown {
+    background-color: var(--surface-alt-color);
+    color: var(--color-text);
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] .search-box input {
+    background-color: var(--input-bg-color);
+    color: var(--color-text);
+    border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+    color: var(--muted-text-color);
+}
+
+:root[data-theme="dark"] .feature-card p,
+:root[data-theme="dark"] .team-member__bio .team-member__role,
+:root[data-theme="dark"] .news-card__content small,
+:root[data-theme="dark"] .site-footer__info,
+:root[data-theme="dark"] .site-footer__contacts {
+    color: var(--muted-text-color);
+}
+
+:root[data-theme="dark"] .faq-item__answer-content,
+:root[data-theme="dark"] .news-card__image {
+    border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .almanac-layout__content h1,
+:root[data-theme="dark"] .team-member h3,
+:root[data-theme="dark"] .news-card h3,
+:root[data-theme="dark"] legend,
+:root[data-theme="dark"] .form__group label,
+:root[data-theme="dark"] .faq-item__question,
+:root[data-theme="dark"] .form__radio-group p {
+    color: var(--heading-color);
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--color-accent);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--color-white);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    background-color: var(--color-accent);
+    color: #fff;
+}
+
+.theme-toggle:focus-visible,
+.almanac-layout__search-input:focus-visible,
+.almanac-layout__search-button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.almanac-layout__search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.almanac-layout__search-input {
+    min-width: 0;
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--input-bg-color);
+    color: var(--color-text);
+}
+
+.almanac-layout__search-button {
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 5px;
+    background-color: var(--color-secondary);
+    color: #fff;
+    cursor: pointer;
+}
+
+.almanac-layout__search-button:hover {
+    background-color: var(--color-accent);
+}
+
+.almanac-layout__search-status {
+    min-height: 1.4em;
+    margin: 0 0 14px;
+    color: var(--muted-text-color);
+    font-size: .9rem;
+}
+
+.almanac-content__section[hidden],
+.almanac-layout__menu-item[hidden] {
+    display: none !important;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+@media (max-width: 600px) {
+    .site-header__actions {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .theme-toggle {
+        min-height: 36px;
+        padding: 7px 10px;
+        font-size: 14px;
+    }
+
+    .almanac-layout__search {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
